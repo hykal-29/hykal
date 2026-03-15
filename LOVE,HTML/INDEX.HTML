@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Love Animation</title>
+<style>
+body{
+background:linear-gradient(135deg,#020024,#090979,#000000);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+font-family:arial;
+}
+
+h1{
+position:absolute;
+color:white;
+top:60%;
+font-size:40px;
+}
+
+canvas{
+position:absolute;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="c"></canvas>
+<h1>I ❤️ SESEFARADILAH</h1>
+
+<script>
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let t = 0;
+
+function heart(a){
+return {
+x: 16*Math.pow(Math.sin(a),3),
+y: -(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))
+}
+}
+
+function draw(){
+ctx.fillStyle="rgba(0,0,0,0.2)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+for(let i=0;i<200;i++){
+let a=Math.random()*Math.PI*2;
+let p=heart(a);
+
+let x=canvas.width/2+p.x*20;
+let y=canvas.height/2+p.y*20;
+
+ctx.fillStyle=`hsl(${t+i},100%,60%)`;
+ctx.beginPath();
+ctx.arc(x,y,3,0,Math.PI*2);
+ctx.fill();
+}
+
+t+=2;
+requestAnimationFrame(draw);
+}
+
+draw();
+</script>
+
+</body>
+</html>
